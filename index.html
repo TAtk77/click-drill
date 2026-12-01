@@ -72,6 +72,9 @@ li.sel{background:rgba(255,224,138,.25)}
 .res{padding:20px}.res h2{font-size:28px;line-height:1.1;margin:0 0 6px}.res .big{font-size:52px;font-weight:700;line-height:1}
 .res table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}.res td,.res th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}.res td.n{text-align:right;font-variant-numeric:tabular-nums}
 .note{font-size:13px;color:var(--muted);padding:0 max(3vw,16px) 24px}
+.builder select{font:inherit;font-size:15px;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 8px;max-width:100%}
+.bsec{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.bsec b{color:var(--ink);display:block}.bsec p{margin:2px 0 6px}
+.draft{font-size:13px;font-weight:600;margin-top:6px}.draft.warn{color:#b7791f}
 [hidden]{display:none!important}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}aside{position:static}.now p{font-size:19px}}
 </style>
@@ -82,7 +85,7 @@ li.sel{background:rgba(255,224,138,.25)}
   <div class="dots" id="dots"></div>
   <div class="sp"></div>
   <button id="shuffle" aria-pressed="false">Shuffle prompts</button>
-  <button id="buildBtn" aria-pressed="false">Build mode</button>
+  <button id="buildBtn" aria-pressed="false" hidden>Build mode</button>
 </header>
 
 <main>
@@ -100,10 +103,18 @@ li.sel{background:rgba(255,224,138,.25)}
       <div class="now"><small id="step">Prompt 1 of 8</small><p id="prompt"></p><div class="fb" id="fb" aria-live="polite"></div></div>
       <ol id="list"></ol>
       <div class="builder" id="builder" hidden>
-        <p style="margin:4px 0 8px" id="bhelp"></p>
-        <div class="row"><button id="addP">Add prompt</button><button id="delP">Delete selected</button><button id="undoA">Remove last area</button><button id="clrA">Clear its areas</button></div>
-        <div class="row"><button id="copy">Copy screen setup</button><button id="reset">Restore my original set</button></div>
-        <textarea id="json" spellcheck="false" aria-label="Setup JSON"></textarea>
+        <div><b style="color:var(--ink)">Screen</b>
+          <div class="row"><select id="scrSel" aria-label="Screen"></select></div>
+          <div class="row"><button id="mvUp">Move earlier</button><button id="mvDn">Move later</button><button id="delS">Delete screen</button></div></div>
+        <div class="bsec"><p id="bhelp"></p>
+          <div class="row"><button id="addP">Add prompt</button><button id="delP">Delete selected</button><button id="undoA">Remove last area</button><button id="clrA">Clear its areas</button></div></div>
+        <div class="bsec"><b>Add a screen</b><p>Put the image in your images folder, then pick the same file here.</p>
+          <div class="row"><select id="newType" aria-label="Screen type"><option value="prompts">Click the prompts</option><option value="regions">Find all the areas</option></select><button id="addS">Choose image</button></div>
+          <input type="file" id="file" accept="image/*" hidden></div>
+        <div class="bsec"><b>Save your changes</b><p>Download setup saves a new screens.js. Replace the one in your click-drill folder, then commit and push. If nothing downloads, use Copy setup and paste it into screens.js instead.</p>
+          <div class="row"><button id="dl" class="primary">Download setup</button><button id="copy">Copy setup</button><button id="reset">Discard changes</button></div>
+          <div class="draft" id="draft"></div>
+          <textarea id="json" spellcheck="false" aria-label="screens.js contents" hidden></textarea></div>
       </div>
       <div class="acts" id="acts">
         <button id="hint" hidden>Show me</button>
@@ -114,47 +125,24 @@ li.sel{background:rgba(255,224,138,.25)}
     <div class="res" id="res" hidden></div>
   </aside>
 </main>
-<p class="note">Prototype with three sample screens: two software screens and one full-disclosure strip. Target areas and wording are first drafts; open Build mode to adjust them.</p>
+<p class="note">Screens live in screens.js. To edit them, add #build to the end of this page's address.</p>
+<script src="screens.js"></script>
 
 <script>
 {
-const DEFAULT = [
-  {img:"images/screen1.png",w:1882,h:890,prompts:[
-    {t:"Click the heart rate density plot (HRDP).",a:[[55,145,1058,255]]},
-    {t:"Click the Max HR finding in the findings bar.",a:[[40,88,105,48]]},
-    {t:"Click the Signal Disclosure tool.",a:[[836,826,30,32]]},
-    {t:"Click the ruler.",a:[[1075,826,30,32]]},
-    {t:"Click the magnifier (zoom) tool.",a:[[979,826,30,32]]},
-    {t:"Click the slider that sets the time window (now 7 days).",a:[[928,452,172,30]]},
-    {t:"Click the strip showing the 147 bpm Max HR.",a:[[1162,157,700,118]]},
-    {t:"Click a patient event marker (bell).",a:[[279,145,30,30],[342,145,30,30]]},
-    {t:"Click Create report.",a:[[1712,0,166,38]]}
-  ]},
-  {img:"images/screen2.png",w:1878,h:878,prompts:[
-    {t:"Open the PVC tab.",a:[[1456,118,106,46]]},
-    {t:"Click the PSVC tab.",a:[[1338,118,112,46]]},
-    {t:"Click the morphology group with the most beats.",a:[[1162,182,698,150]]},
-    {t:"Click the beat labeled V on the ECG strip.",a:[[538,604,62,106]]},
-    {t:"Show the next example in Morphology 1.",a:[[1612,184,26,26]]},
-    {t:"Click the ruler.",a:[[1075,826,30,32]]},
-    {t:"Click the analysis view selector (now Morphology Analysis).",a:[[1162,55,568,50]]},
-    {t:"Click the clock showing the cursor time.",a:[[480,446,170,40]]}
-  ]},
-  {type:"regions",img:"images/strip1.png",w:1585,h:549,prompts:[
-    {t:"Click every area of artifact on this strip.",a:[[133,59,69,82],[479,56,92,107],[1152,49,88,76],[1390,71,78,104],[95,254,91,97],[323,290,112,99],[1015,426,118,70]]}
-  ]}
-];
-const KEY="clickdrill.setup.v2";
-let screens=null;
-try{const sv=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("clickdrill.setup.v1"));if(Array.isArray(sv))screens=sv}catch(e){}
-if(!screens) screens=structuredClone(DEFAULT);
-else DEFAULT.forEach(d=>{if(!screens.some(x=>x.img===d.img))screens.push(structuredClone(d))});
+const BASE=typeof SCREENS!=="undefined"&&Array.isArray(SCREENS)?SCREENS:[];
+const KEY="clickdrill.draft.v3",SIG=JSON.stringify(BASE);
+let screens=structuredClone(BASE),dirty=false;
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.base===SIG&&Array.isArray(d.screens)){screens=d.screens;dirty=true}else localStorage.removeItem(KEY)}catch(e){}
+const blobs={};
 
 const $=id=>document.getElementById(id);
 const img=$("img"),ov=$("ov"),shot=$("shot"),list=$("list");
 let si=0,order=[],pi=0,misses=0,results=[],wrongs=[],build=false,sel=0,shuffle=false,drag=null;
 
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(screens))}catch(e){}};
+const save=()=>{dirty=true;try{localStorage.setItem(KEY,JSON.stringify({base:SIG,screens}))}catch(e){}};
+const src=s=>blobs[s.img]||s.img;
+const fileText=()=>"// Click drill screens. Build mode writes this file for you:\n// use Download setup, then replace this file and push.\nconst SCREENS = "+JSON.stringify(screens,null,1)+";\n";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const S=()=>screens[si];
 const isReg=(s=S())=>s.type==="regions";
@@ -162,8 +150,9 @@ const pct=(r,s)=>`left:${r[0]/s.w*100}%;top:${r[1]/s.h*100}%;width:${r[2]/s.w*10
 const inside=(r,[x,y])=>x>=r[0]&&x<=r[0]+r[2]&&y>=r[1]&&y<=r[1]+r[3];
 
 function startScreen(i){
+  if(!screens.length){$("prompt").textContent="No screens yet. Add #build to the address to add one.";$("list").innerHTML="";["skip","next","hint"].forEach(x=>$(x).hidden=true);return}
   si=i;const s=S();
-  img.src=s.img;wrongs[si]=0;
+  img.src=src(s);wrongs[si]=0;
   if(isReg()){order=[0];results[si]={found:new Set(),shown:new Set(),missed:new Set()}}
   else{order=s.prompts.map((_,k)=>k);
     if(shuffle) for(let k=order.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]]}
@@ -187,7 +176,9 @@ function render(){
     ov.innerHTML=s.prompts.map((p,k)=>p.a.map((r,n)=>`<div class="box edit ${k===sel?"sel":""}" style="${pct(r,s)}"><b>${reg?n+1:k+1}</b></div>`).join("")).join("");
     $("bhelp").textContent=reg?"Drag a box over each stretch of artifact. Every box is one target. Edit the instruction in the list.":"Pick a prompt, then drag a box on the screenshot to set its target. Hold Shift while dragging to add a second target area. Edit the wording right in the list.";
     $("addP").hidden=$("delP").hidden=reg;
-    $("json").value=JSON.stringify(s,null,1);
+    $("scrSel").innerHTML=screens.map((x,k)=>`<option value="${k}" ${k===si?"selected":""}>${k+1} · ${esc(x.img.split("/").pop())}${isReg(x)?" (find all)":""}</option>`).join("");
+    $("mvUp").disabled=si===0;$("mvDn").disabled=si===screens.length-1;
+    const dr=$("draft");dr.textContent=dirty?"You have changes that aren't in screens.js yet.":"Everything matches screens.js.";dr.className="draft"+(dirty?" warn":"");
   }else if(reg){
     const R=results[si],n=s.prompts[0].a.length;done=regDone();
     $("step").textContent=done?"Strip complete":`Artifact areas · ${R.found.size} of ${n} found`;
@@ -254,7 +245,7 @@ shot.addEventListener("pointerup",()=>{
 list.addEventListener("click",e=>{if(!build)return;const li=e.target.closest("li");if(li&&li.dataset.k!==undefined){sel=+li.dataset.k;
   const keepFocus=e.target.tagName==="INPUT";render();if(keepFocus){const inp=list.querySelector(`input[data-k="${sel}"]`);inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length)}}});
 list.addEventListener("input",e=>{if(e.target.dataset.k!==undefined){S().prompts[+e.target.dataset.k].t=e.target.value;save();
-  $("prompt").textContent=e.target.value;$("json").value=JSON.stringify(S(),null,1)}});
+  $("prompt").textContent=e.target.value;render();const inp=list.querySelector(`input[data-k="${e.target.dataset.k}"]`);if(inp){inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length)}}});
 
 $("hint").onclick=()=>{const fb=$("fb");fb.className="fb";
   if(isReg()){const R=results[si],A=S().prompts[0].a,idx=A.findIndex((_,k)=>!R.found.has(k)&&!R.shown.has(k));
@@ -266,7 +257,7 @@ $("skip").onclick=()=>{const fb=$("fb");fb.className="fb";
     fb.textContent="";render();return}
   results[si][order[pi]]="skip";fb.textContent="Skipped.";advance()};
 $("next").onclick=()=>{
-  if(build){si=(si+1)%screens.length;sel=0;img.src=S().img;render();return}
+  if(build){goBuild((si+1)%screens.length);return}
   if(si<screens.length-1) startScreen(si+1); else showResults();
 };
 function showResults(){
@@ -291,14 +282,34 @@ document.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>{shot.style.width
   document.querySelectorAll("[data-z]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
 $("shuffle").onclick=e=>{shuffle=!shuffle;e.currentTarget.setAttribute("aria-pressed",shuffle);if(!build)startScreen(si)};
 $("buildBtn").onclick=e=>{build=!build;e.currentTarget.setAttribute("aria-pressed",build);sel=0;$("fb").textContent="";
-  if(build){ov.innerHTML="";render()}else startScreen(si)};
+  results=[];wrongs=[];if(build){ov.innerHTML="";render()}else startScreen(Math.min(si,Math.max(0,screens.length-1)))};
 $("addP").onclick=()=>{S().prompts.push({t:"Click the …",a:[]});sel=S().prompts.length-1;save();render();list.querySelector(`input[data-k="${sel}"]`).select()};
 $("delP").onclick=()=>{if(!S().prompts.length)return;S().prompts.splice(sel,1);sel=Math.max(0,sel-1);save();render()};
 $("undoA").onclick=()=>{const p=S().prompts[sel];if(p&&p.a.length){p.a.pop();save();render()}};
 $("clrA").onclick=()=>{if(S().prompts[sel]){S().prompts[sel].a=[];save();render()}};
-$("reset").onclick=()=>{screens=structuredClone(DEFAULT);try{localStorage.removeItem(KEY);localStorage.removeItem("clickdrill.setup.v1")}catch(e){}sel=0;img.src=S().img;render()};
-$("copy").onclick=async()=>{const t=$("json");try{await navigator.clipboard.writeText(JSON.stringify(screens,null,1));$("copy").textContent="Copied all screens"}
-  catch(e){t.value=JSON.stringify(screens,null,1);t.select();$("copy").textContent="Selected, press Ctrl+C"}setTimeout(()=>$("copy").textContent="Copy screen setup",2000)};
+function goBuild(i){si=i;sel=0;ov.innerHTML="";if(S())img.src=src(S());render()}
+function twoStep(btn,label,fn){if(btn.dataset.armed){delete btn.dataset.armed;btn.textContent=label;fn()}else{btn.dataset.armed=1;btn.textContent="Click again to confirm";setTimeout(()=>{if(btn.dataset.armed){delete btn.dataset.armed;btn.textContent=label}},3000)}}
+$("scrSel").onchange=e=>goBuild(+e.target.value);
+$("mvUp").onclick=()=>{if(si>0){[screens[si-1],screens[si]]=[screens[si],screens[si-1]];save();goBuild(si-1)}};
+$("mvDn").onclick=()=>{if(si<screens.length-1){[screens[si+1],screens[si]]=[screens[si],screens[si+1]];save();goBuild(si+1)}};
+$("delS").onclick=e=>twoStep(e.currentTarget,"Delete screen",()=>{if(screens.length<2)return;screens.splice(si,1);save();goBuild(Math.min(si,screens.length-1))});
+$("addS").onclick=()=>$("file").click();
+$("file").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+  const url=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const reg=$("newType").value==="regions",s={img:"images/"+f.name,w:im.naturalWidth,h:im.naturalHeight,
+      prompts:[{t:reg?"Click every area of artifact on this strip.":"Click the …",a:[]}]};
+    if(reg)s.type="regions";blobs[s.img]=url;screens.push(s);save();goBuild(screens.length-1);
+    $("fb").textContent=reg?"Drag a box over each target area.":"Edit the prompt, then drag a box over its target.";$("fb").className="fb"};
+  im.src=url};
+img.addEventListener("error",()=>{const f=$("fb");f.textContent=`Can't find ${S()?S().img:"the image"}. Put that file in the images folder.`;f.className="fb no"});
+$("dl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([fileText()],{type:"text/javascript"}));
+  a.download="screens.js";document.body.appendChild(a);a.click();a.remove();
+  $("dl").textContent="Downloaded screens.js";setTimeout(()=>$("dl").textContent="Download setup",2500)};
+$("copy").onclick=async()=>{const t=$("json");try{await navigator.clipboard.writeText(fileText());$("copy").textContent="Copied"}
+  catch(e){t.hidden=false;t.value=fileText();t.select();$("copy").textContent="Selected, press Ctrl+C"}setTimeout(()=>$("copy").textContent="Copy setup",2000)};
+$("reset").onclick=e=>twoStep(e.currentTarget,"Discard changes",()=>{screens=structuredClone(BASE);dirty=false;try{localStorage.removeItem(KEY)}catch(e){}goBuild(0)});
+const showBuild=()=>{const on=location.hash==="#build";$("buildBtn").hidden=!on;if(!on&&build)$("buildBtn").click()};
+window.addEventListener("hashchange",showBuild);showBuild();
 
 startScreen(0);
 }
