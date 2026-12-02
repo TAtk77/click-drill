@@ -152,46 +152,6 @@ const SCREENS = [
   ]
  },
  {
-  "img": "images/50-120-1.png",
-  "w": 1010,
-  "h": 287,
-  "prompts": [
-   {
-    "t": "Click the VE at 4 pm",
-    "a": [
-     [
-      82,
-      88,
-      89,
-      110
-     ]
-    ]
-   },
-   {
-    "t": "Click 900 pm ",
-    "a": [
-     [
-      273,
-      240,
-      72,
-      27
-     ]
-    ]
-   },
-   {
-    "t": "Click 0900 am",
-    "a": [
-     [
-      742,
-      239,
-      91,
-      32
-     ]
-    ]
-   }
-  ]
- },
- {
   "img": "images/CLC-38-251-g003.jpg",
   "w": 630,
   "h": 327,
@@ -271,67 +231,6 @@ const SCREENS = [
   "type": "regions"
  },
  {
-  "img": "images/50-115.png",
-  "w": 1010,
-  "h": 287,
-  "prompts": [
-   {
-    "t": "Click every area of artifact on this strip.",
-    "a": []
-   }
-  ],
-  "type": "regions"
- },
- {
-  "img": "images/istockphoto-2159996817-612x612.jpg",
-  "w": 612,
-  "h": 556,
-  "prompts": [
-   {
-    "t": "Click every blue section on this image",
-    "a": [
-     [
-      143,
-      247,
-      50,
-      21
-     ],
-     [
-      237,
-      110,
-      23,
-      40
-     ],
-     [
-      406,
-      158,
-      61,
-      25
-     ],
-     [
-      173,
-      159,
-      230,
-      169
-     ],
-     [
-      186,
-      289,
-      175,
-      218
-     ],
-     [
-      219,
-      508,
-      29,
-      41
-     ]
-    ]
-   }
-  ],
-  "type": "regions"
- },
- {
   "img": "images/istockphoto-2159996817-612x612.jpg",
   "w": 612,
   "h": 556,
@@ -377,9 +276,21 @@ const SCREENS = [
   "h": 447,
   "prompts": [
    {
-    "t": "Click the …",
+    "t": "Click the AFib",
     "a": []
    }
   ]
+ },
+ {
+  "img": "images/images (3).jpg",
+  "w": 320,
+  "h": 320,
+  "prompts": [
+   {
+    "t": "Click every area of artifact on this strip.",
+    "a": []
+   }
+  ],
+  "type": "regions"
  }
 ];
