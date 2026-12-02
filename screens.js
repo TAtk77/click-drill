@@ -320,5 +320,17 @@ const SCREENS = [
     ]
    }
   ]
+ },
+ {
+  "img": "images/50-115.png",
+  "w": 1010,
+  "h": 287,
+  "prompts": [
+   {
+    "t": "Click every area of artifact on this strip.",
+    "a": []
+   }
+  ],
+  "type": "regions"
  }
 ];
