@@ -271,57 +271,6 @@ const SCREENS = [
   "type": "regions"
  },
  {
-  "img": "images/images.jpg",
-  "w": 634,
-  "h": 315,
-  "prompts": [
-   {
-    "t": "Click the VT on V1",
-    "a": [
-     [
-      315,
-      16,
-      158,
-      60
-     ]
-    ]
-   },
-   {
-    "t": "Click the avL label",
-    "a": [
-     [
-      163,
-      122,
-      24,
-      15
-     ]
-    ]
-   },
-   {
-    "t": "Click the V6 label",
-    "a": [
-     [
-      468,
-      202,
-      18,
-      16
-     ]
-    ]
-   },
-   {
-    "t": "Click on Lead II at the bottom of the page",
-    "a": [
-     [
-      12,
-      257,
-      618,
-      45
-     ]
-    ]
-   }
-  ]
- },
- {
   "img": "images/50-115.png",
   "w": 1010,
   "h": 287,
@@ -339,8 +288,45 @@ const SCREENS = [
   "h": 556,
   "prompts": [
    {
-    "t": "Click every area of artifact on this strip.",
-    "a": []
+    "t": "Click every blue section on this image",
+    "a": [
+     [
+      143,
+      247,
+      50,
+      21
+     ],
+     [
+      237,
+      110,
+      23,
+      40
+     ],
+     [
+      406,
+      158,
+      61,
+      25
+     ],
+     [
+      173,
+      159,
+      230,
+      169
+     ],
+     [
+      186,
+      289,
+      175,
+      218
+     ],
+     [
+      219,
+      508,
+      29,
+      41
+     ]
+    ]
    }
   ],
   "type": "regions"
@@ -382,6 +368,17 @@ const SCREENS = [
       113
      ]
     ]
+   }
+  ]
+ },
+ {
+  "img": "images/images (2).jpg",
+  "w": 447,
+  "h": 447,
+  "prompts": [
+   {
+    "t": "Click the …",
+    "a": []
    }
   ]
  }
