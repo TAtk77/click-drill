@@ -2,118 +2,6 @@
 // use Download setup, then replace this file and push.
 const SCREENS = [
  {
-  "img": "images/screen1.png",
-  "w": 1882,
-  "h": 890,
-  "prompts": [
-   {
-    "t": "Click the heart rate density plot (HRDP).",
-    "a": [
-     [
-      55,
-      145,
-      1058,
-      255
-     ]
-    ]
-   },
-   {
-    "t": "Click the Max HR finding in the findings bar.",
-    "a": [
-     [
-      40,
-      88,
-      105,
-      48
-     ]
-    ]
-   },
-   {
-    "t": "Click the Signal Disclosure tool.",
-    "a": [
-     [
-      836,
-      826,
-      30,
-      32
-     ]
-    ]
-   },
-   {
-    "t": "Click the ruler.",
-    "a": [
-     [
-      1075,
-      826,
-      30,
-      32
-     ]
-    ]
-   },
-   {
-    "t": "Click the magnifier (zoom) tool.",
-    "a": [
-     [
-      979,
-      826,
-      30,
-      32
-     ]
-    ]
-   },
-   {
-    "t": "Click the slider that sets the time window (now 7 days).",
-    "a": [
-     [
-      928,
-      452,
-      172,
-      30
-     ]
-    ]
-   },
-   {
-    "t": "Click the strip showing the 147 bpm Max HR.",
-    "a": [
-     [
-      1162,
-      157,
-      700,
-      118
-     ]
-    ]
-   },
-   {
-    "t": "Click a patient event marker (bell).",
-    "a": [
-     [
-      279,
-      145,
-      30,
-      30
-     ],
-     [
-      342,
-      145,
-      30,
-      30
-     ]
-    ]
-   },
-   {
-    "t": "Click Create report.",
-    "a": [
-     [
-      1712,
-      0,
-      166,
-      38
-     ]
-    ]
-   }
-  ]
- },
- {
   "img": "images/screen2.png",
   "w": 1878,
   "h": 878,
@@ -264,110 +152,132 @@ const SCREENS = [
   ]
  },
  {
-  "img": "images/hrdp1.png",
-  "w": 1113,
-  "h": 373,
+  "img": "images/50-120-1.png",
+  "w": 1010,
+  "h": 287,
   "prompts": [
    {
-    "t": "Click the heart rate density plot (HRDP).",
+    "t": "Click the VE at 4 pm",
     "a": [
      [
-      55,
-      84,
-      1056,
-      256
+      82,
+      88,
+      89,
+      110
      ]
     ]
    },
    {
-    "t": "Click the Max HR finding.",
+    "t": "Click 900 pm ",
     "a": [
      [
-      38,
-      28,
-      112,
-      44
+      273,
+      240,
+      72,
+      27
      ]
     ]
    },
    {
-    "t": "Click the Other SVT finding.",
+    "t": "Click 0900 am",
     "a": [
      [
-      272,
-      28,
-      124,
-      44
-     ]
-    ]
-   },
-   {
-    "t": "Click the Ventricular Run finding.",
-    "a": [
-     [
-      422,
-      28,
-      140,
-      44
-     ]
-    ]
-   },
-   {
-    "t": "Click the Sinus Tachycardia examples.",
-    "a": [
-     [
-      906,
-      28,
-      142,
-      44
-     ]
-    ]
-   },
-   {
-    "t": "Show more findings.",
-    "a": [
-     [
-      1066,
-      34,
-      28,
+      742,
+      239,
+      91,
       32
      ]
     ]
-   },
+   }
+  ]
+ },
+ {
+  "img": "images/CLC-38-251-g003.jpg",
+  "w": 630,
+  "h": 327,
+  "prompts": [
    {
-    "t": "On the HRDP, click a spot where the rate changes abruptly.",
+    "t": "Click the PVCs",
     "a": [
      [
-      124,
-      84,
-      40,
-      256
-     ],
-     [
-      438,
-      84,
-      40,
-      256
-     ],
-     [
-      734,
+      71,
       84,
       30,
-      256
+      45
      ],
      [
-      892,
-      84,
-      26,
-      256
+      62,
+      169,
+      35,
+      55
      ],
      [
-      1004,
-      84,
-      28,
-      256
+      71,
+      244,
+      38,
+      65
+     ],
+     [
+      215,
+      250,
+      30,
+      54
+     ],
+     [
+      368,
+      234,
+      53,
+      71
+     ],
+     [
+      509,
+      236,
+      57,
+      78
+     ],
+     [
+      518,
+      154,
+      42,
+      80
+     ],
+     [
+      522,
+      71,
+      37,
+      68
+     ],
+     [
+      371,
+      105,
+      35,
+      37
+     ],
+     [
+      367,
+      16,
+      58,
+      63
+     ],
+     [
+      203,
+      23,
+      69,
+      48
      ]
     ]
+   }
+  ],
+  "type": "regions"
+ },
+ {
+  "img": "images/images.jpg",
+  "w": 634,
+  "h": 315,
+  "prompts": [
+   {
+    "t": "Click the …",
+    "a": []
    }
   ]
  }
