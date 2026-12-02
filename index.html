@@ -31,7 +31,7 @@ header .sub{color:#aeb9c0;font-size:14px}
 header .sp{flex:1}
 header button{background:transparent;color:#fff;border-color:#3a4750;min-height:38px;font-size:14px}
 header button[aria-pressed=true]{background:#ffe08a;color:#14202b;border-color:#ffe08a}
-.dots{display:flex;gap:6px}.dots i{width:28px;height:6px;border-radius:3px;background:#3a4750}.dots i.on{background:#fff}.dots i.done{background:#7fd1a8}
+.dots{display:flex;gap:0;flex-wrap:wrap}.dots button{min-height:0;height:28px;width:36px;padding:0;border:0;background:transparent;border-radius:6px;display:grid;place-items:center}.dots button i{display:block;width:28px;height:6px;border-radius:3px;background:#3a4750;transition:background .15s}.dots button:hover i{background:#7a8a94}.dots button.on i{background:#fff}.dots button.done i{background:#7fd1a8}.dots button.done:hover i{background:#a6e3c4}
 main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;padding:20px max(3vw,16px);align-items:start}
 .stage{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}
 .tools{display:flex;gap:8px;align-items:center;padding:2px 2px 10px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
@@ -166,7 +166,7 @@ function screenDone(k){const r=results[k];if(!r)return false;return isReg(screen
 function render(){
   const s=S(),reg=isReg();
   $("sub").textContent=`Screen ${si+1} of ${screens.length}`;
-  $("dots").innerHTML=screens.map((_,k)=>`<i class="${k===si?"on":screenDone(k)?"done":""}"></i>`).join("");
+  $("dots").innerHTML=screens.map((_,k)=>`<button class="${k===si?"on":screenDone(k)?"done":""}" data-k="${k}" title="Screen ${k+1}" aria-label="Go to screen ${k+1}"${k===si?' aria-current="true"':""}><i></i></button>`).join("");
   let done;
   if(build){
     done=true;
@@ -275,7 +275,7 @@ function showResults(){
   ${miss.length?`<p style="font-weight:600;margin:0 0 6px">Worth another look</p><ul style="margin:0 0 14px;padding-left:18px;font-size:14px">${miss.map(m=>`<li style="display:list-item;padding:2px 0;color:var(--ink)">${m}</li>`).join("")}</ul>`:""}
   <button class="primary" id="again" style="width:100%">Start over</button>`;
   $("again").onclick=()=>{results=[];startScreen(0)};
-  $("dots").innerHTML=screens.map(()=>`<i class="done"></i>`).join("");
+  $("dots").innerHTML=screens.map((_,k)=>`<button class="done" data-k="${k}" title="Screen ${k+1}" aria-label="Go to screen ${k+1}"><i></i></button>`).join("");
 }
 
 document.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>{shot.style.width=b.dataset.z*100+"%";
@@ -289,6 +289,8 @@ $("undoA").onclick=()=>{const p=S().prompts[sel];if(p&&p.a.length){p.a.pop();sav
 $("clrA").onclick=()=>{if(S().prompts[sel]){S().prompts[sel].a=[];save();render()}};
 function goBuild(i){si=i;sel=0;ov.innerHTML="";if(S())img.src=src(S());render()}
 function twoStep(btn,label,fn){if(btn.dataset.armed){delete btn.dataset.armed;btn.textContent=label;fn()}else{btn.dataset.armed=1;btn.textContent="Click again to confirm";setTimeout(()=>{if(btn.dataset.armed){delete btn.dataset.armed;btn.textContent=label}},3000)}}
+$("dots").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;const k=+b.dataset.k;
+  if(build)goBuild(k);else startScreen(k)});
 $("scrSel").onchange=e=>goBuild(+e.target.value);
 $("bPrev").onclick=()=>goBuild((si-1+screens.length)%screens.length);
 $("bNext").onclick=()=>goBuild((si+1)%screens.length);
