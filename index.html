@@ -72,7 +72,7 @@ li.sel{background:rgba(255,224,138,.25)}
 .res{padding:20px}.res h2{font-size:28px;line-height:1.1;margin:0 0 6px}.res .big{font-size:52px;font-weight:700;line-height:1}
 .res table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}.res td,.res th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}.res td.n{text-align:right;font-variant-numeric:tabular-nums}
 .note{font-size:13px;color:var(--muted);padding:0 max(3vw,16px) 24px}
-.builder select{font:inherit;font-size:15px;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 8px;max-width:100%}
+#scrSel,.builder select{font:inherit;font-size:15px;min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 8px;max-width:100%}
 .bsec{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.bsec b{color:var(--ink);display:block}.bsec p{margin:2px 0 6px}
 .draft{font-size:13px;font-weight:600;margin-top:6px}.draft.warn{color:#b7791f}
 [hidden]{display:none!important}
@@ -93,6 +93,7 @@ li.sel{background:rgba(255,224,138,.25)}
     <div class="tools">
       <span>Zoom</span>
       <button data-z="1" aria-pressed="true">Fit</button><button data-z="1.5" aria-pressed="false">1.5×</button><button data-z="2" aria-pressed="false">2×</button><button data-z="3" aria-pressed="false">3×</button>
+      <span id="scrNav" hidden style="display:flex;gap:6px;align-items:center;margin-left:12px"><button id="bPrev" aria-label="Previous screen">‹ Prev</button><select id="scrSel" aria-label="Screen"></select><button id="bNext" aria-label="Next screen">Next ›</button></span>
       <span id="coords" style="margin-left:auto"></span>
     </div>
     <div class="scroll"><div class="shot" id="shot"><img id="img" alt="Cardiologs screenshot"><div class="ov" id="ov"></div></div></div>
@@ -103,8 +104,7 @@ li.sel{background:rgba(255,224,138,.25)}
       <div class="now"><small id="step">Prompt 1 of 8</small><p id="prompt"></p><div class="fb" id="fb" aria-live="polite"></div></div>
       <ol id="list"></ol>
       <div class="builder" id="builder" hidden>
-        <div><b style="color:var(--ink)">Screen</b>
-          <div class="row"><select id="scrSel" aria-label="Screen"></select></div>
+        <div><b style="color:var(--ink)">This screen</b>
           <div class="row"><button id="mvUp">Move earlier</button><button id="mvDn">Move later</button><button id="delS">Delete screen</button></div></div>
         <div class="bsec"><p id="bhelp"></p>
           <div class="row"><button id="addP">Add prompt</button><button id="delP">Delete selected</button><button id="undoA">Remove last area</button><button id="clrA">Clear its areas</button></div></div>
@@ -198,7 +198,7 @@ function render(){
   $("skip").textContent=reg?"Show answers":"Skip";
   $("next").disabled=!build&&!done;
   $("next").textContent=build?"Next screen":si<screens.length-1?"Next screen":"See results";
-  $("builder").hidden=!build;
+  $("builder").hidden=!build;$("scrNav").hidden=!build;
 }
 function toImg(e){const b=shot.getBoundingClientRect(),s=S();return[(e.clientX-b.left)/b.width*s.w,(e.clientY-b.top)/b.height*s.h]}
 function box(r,cls){ov.insertAdjacentHTML("beforeend",`<div class="box ${cls||""}" style="${pct(r,S())}"></div>`)}
@@ -290,6 +290,8 @@ $("clrA").onclick=()=>{if(S().prompts[sel]){S().prompts[sel].a=[];save();render(
 function goBuild(i){si=i;sel=0;ov.innerHTML="";if(S())img.src=src(S());render()}
 function twoStep(btn,label,fn){if(btn.dataset.armed){delete btn.dataset.armed;btn.textContent=label;fn()}else{btn.dataset.armed=1;btn.textContent="Click again to confirm";setTimeout(()=>{if(btn.dataset.armed){delete btn.dataset.armed;btn.textContent=label}},3000)}}
 $("scrSel").onchange=e=>goBuild(+e.target.value);
+$("bPrev").onclick=()=>goBuild((si-1+screens.length)%screens.length);
+$("bNext").onclick=()=>goBuild((si+1)%screens.length);
 $("mvUp").onclick=()=>{if(si>0){[screens[si-1],screens[si]]=[screens[si],screens[si-1]];save();goBuild(si-1)}};
 $("mvDn").onclick=()=>{if(si<screens.length-1){[screens[si+1],screens[si]]=[screens[si],screens[si+1]];save();goBuild(si+1)}};
 $("delS").onclick=e=>twoStep(e.currentTarget,"Delete screen",()=>{if(screens.length<2)return;screens.splice(si,1);save();goBuild(Math.min(si,screens.length-1))});
