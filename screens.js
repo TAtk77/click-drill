@@ -276,8 +276,48 @@ const SCREENS = [
   "h": 315,
   "prompts": [
    {
-    "t": "Click the …",
-    "a": []
+    "t": "Click the VT on V1",
+    "a": [
+     [
+      315,
+      16,
+      158,
+      60
+     ]
+    ]
+   },
+   {
+    "t": "Click the avL label",
+    "a": [
+     [
+      163,
+      122,
+      24,
+      15
+     ]
+    ]
+   },
+   {
+    "t": "Click the V6 label",
+    "a": [
+     [
+      468,
+      202,
+      18,
+      16
+     ]
+    ]
+   },
+   {
+    "t": "Click on Lead II at the bottom of the page",
+    "a": [
+     [
+      12,
+      257,
+      618,
+      45
+     ]
+    ]
    }
   ]
  }
