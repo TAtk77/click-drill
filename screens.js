@@ -332,5 +332,57 @@ const SCREENS = [
    }
   ],
   "type": "regions"
+ },
+ {
+  "img": "images/istockphoto-2159996817-612x612.jpg",
+  "w": 612,
+  "h": 556,
+  "prompts": [
+   {
+    "t": "Click every area of artifact on this strip.",
+    "a": []
+   }
+  ],
+  "type": "regions"
+ },
+ {
+  "img": "images/istockphoto-2159996817-612x612.jpg",
+  "w": 612,
+  "h": 556,
+  "prompts": [
+   {
+    "t": "Click the aorta",
+    "a": [
+     [
+      387,
+      100,
+      50,
+      19
+     ]
+    ]
+   },
+   {
+    "t": "Click the left lung",
+    "a": [
+     [
+      421,
+      138,
+      59,
+      29
+     ]
+    ]
+   },
+   {
+    "t": "Click the right lung",
+    "a": [
+     [
+      23,
+      218,
+      147,
+      113
+     ]
+    ]
+   }
+  ]
  }
 ];
