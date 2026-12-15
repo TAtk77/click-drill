@@ -2,295 +2,102 @@
 // use Download setup, then replace this file and push.
 const SCREENS = [
  {
-  "img": "images/screen2.png",
-  "w": 1878,
-  "h": 878,
+  "img": "images/Afib Fan.png",
+  "w": 527,
+  "h": 565,
   "prompts": [
    {
-    "t": "Open the PVC tab.",
-    "a": [
-     [
-      1456,
-      118,
-      106,
-      46
-     ]
-    ]
-   },
-   {
-    "t": "Click the PSVC tab.",
-    "a": [
-     [
-      1338,
-      118,
-      112,
-      46
-     ]
-    ]
-   },
-   {
-    "t": "Click the morphology group with the most beats.",
-    "a": [
-     [
-      1162,
-      182,
-      698,
-      150
-     ]
-    ]
-   },
-   {
-    "t": "Click the beat labeled V on the ECG strip.",
-    "a": [
-     [
-      538,
-      604,
-      62,
-      106
-     ]
-    ]
-   },
-   {
-    "t": "Show the next example in Morphology 1.",
-    "a": [
-     [
-      1612,
-      184,
-      26,
-      26
-     ]
-    ]
-   },
-   {
-    "t": "Click the ruler.",
-    "a": [
-     [
-      1075,
-      826,
-      30,
-      32
-     ]
-    ]
-   },
-   {
-    "t": "Click the analysis view selector (now Morphology Analysis).",
-    "a": [
-     [
-      1162,
-      55,
-      568,
-      50
-     ]
-    ]
-   },
-   {
-    "t": "Click the clock showing the cursor time.",
-    "a": [
-     [
-      480,
-      446,
-      170,
-      40
-     ]
-    ]
-   }
-  ]
- },
- {
-  "type": "regions",
-  "img": "images/strip1.png",
-  "w": 1585,
-  "h": 549,
-  "prompts": [
-   {
-    "t": "Click every area of artifact on this strip.",
-    "a": [
-     [
-      133,
-      59,
-      69,
-      82
-     ],
-     [
-      479,
-      56,
-      92,
-      107
-     ],
-     [
-      1152,
-      49,
-      88,
-      76
-     ],
-     [
-      1390,
-      71,
-      78,
-      104
-     ],
-     [
-      95,
-      254,
-      91,
-      97
-     ],
-     [
-      323,
-      290,
-      112,
-      99
-     ],
-     [
-      1015,
-      426,
-      118,
-      70
-     ]
-    ]
-   }
-  ]
- },
- {
-  "img": "images/CLC-38-251-g003.jpg",
-  "w": 630,
-  "h": 327,
-  "prompts": [
-   {
-    "t": "Click the PVCs",
-    "a": [
-     [
-      71,
-      84,
-      30,
-      45
-     ],
-     [
-      62,
-      169,
-      35,
-      55
-     ],
-     [
-      71,
-      244,
-      38,
-      65
-     ],
-     [
-      215,
-      250,
-      30,
-      54
-     ],
-     [
-      368,
-      234,
-      53,
-      71
-     ],
-     [
-      509,
-      236,
-      57,
-      78
-     ],
-     [
-      518,
-      154,
-      42,
-      80
-     ],
-     [
-      522,
-      71,
-      37,
-      68
-     ],
-     [
-      371,
-      105,
-      35,
-      37
-     ],
-     [
-      367,
-      16,
-      58,
-      63
-     ],
-     [
-      203,
-      23,
-      69,
-      48
-     ]
-    ]
-   }
-  ],
-  "type": "regions"
- },
- {
-  "img": "images/istockphoto-2159996817-612x612.jpg",
-  "w": 612,
-  "h": 556,
-  "prompts": [
-   {
-    "t": "Click the aorta",
-    "a": [
-     [
-      387,
-      100,
-      50,
-      19
-     ]
-    ]
-   },
-   {
-    "t": "Click the left lung",
-    "a": [
-     [
-      421,
-      138,
-      59,
-      29
-     ]
-    ]
-   },
-   {
-    "t": "Click the right lung",
-    "a": [
-     [
-      23,
-      218,
-      147,
-      113
-     ]
-    ]
-   }
-  ]
- },
- {
-  "img": "images/images (2).jpg",
-  "w": 447,
-  "h": 447,
-  "prompts": [
-   {
-    "t": "Click the AFib",
+    "t": "Click the …",
     "a": []
    }
   ]
  },
  {
-  "img": "images/images (3).jpg",
-  "w": 320,
-  "h": 320,
+  "img": "images/Afib fan 2.png",
+  "w": 528,
+  "h": 554,
   "prompts": [
    {
-    "t": "Click every area of artifact on this strip.",
+    "t": "Click the …",
     "a": []
    }
-  ],
-  "type": "regions"
+  ]
+ },
+ {
+  "img": "images/Interpolated PVCs.png",
+  "w": 523,
+  "h": 552,
+  "prompts": [
+   {
+    "t": "Click the …",
+    "a": []
+   }
+  ]
+ },
+ {
+  "img": "images/PACs and PVCs.png",
+  "w": 528,
+  "h": 554,
+  "prompts": [
+   {
+    "t": "Click the …",
+    "a": []
+   }
+  ]
+ },
+ {
+  "img": "images/PACs double side lobe.png",
+  "w": 528,
+  "h": 551,
+  "prompts": [
+   {
+    "t": "Click the …",
+    "a": []
+   }
+  ]
+ },
+ {
+  "img": "images/PVCs triple side lobe.png",
+  "w": 525,
+  "h": 563,
+  "prompts": [
+   {
+    "t": "Click the …",
+    "a": []
+   }
+  ]
+ },
+ {
+  "img": "images/PVCs Ventricular Bigeminy.png",
+  "w": 525,
+  "h": 555,
+  "prompts": [
+   {
+    "t": "Click the …",
+    "a": []
+   }
+  ]
+ },
+ {
+  "img": "images/Sinus comet.png",
+  "w": 524,
+  "h": 554,
+  "prompts": [
+   {
+    "t": "Click the …",
+    "a": []
+   }
+  ]
+ },
+ {
+  "img": "images/Sinus comet 2.png",
+  "w": 532,
+  "h": 554,
+  "prompts": [
+   {
+    "t": "Click the …",
+    "a": []
+   }
+  ]
  }
 ];
