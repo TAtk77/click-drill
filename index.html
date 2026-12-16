@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lorenz Plot - Click Drill</title>
+<title>Click drill</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -37,7 +37,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;padding:20p
 .tools{display:flex;gap:8px;align-items:center;padding:2px 2px 10px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
 .tools button{min-height:34px;padding:0 10px;font-size:13px}.tools button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
 .scroll{overflow:auto;max-height:78vh;border-radius:6px}
-.shot{position:relative;width:100%;user-select:none;-webkit-user-select:none;cursor:crosshair;touch-action:manipulation}
+.shot{position:relative;width:100%;margin-inline:auto;user-select:none;-webkit-user-select:none;cursor:crosshair;touch-action:manipulation}
 .shot img{display:block;width:100%;height:auto;pointer-events:none}
 .ov{position:absolute;inset:0}
 .box{position:absolute;border:3px solid var(--ok);border-radius:4px;background:color-mix(in srgb,var(--ok) 14%,transparent);pointer-events:none}
@@ -81,7 +81,7 @@ li.sel{background:rgba(255,224,138,.25)}
 </head>
 <body>
 <header>
-  <div><h1>Lorenz Plot - Click Drill</h1><div class="sub" id="sub">Screen 1 of 3</div></div>
+  <div><h1>Click drill</h1><div class="sub" id="sub">Screen 1 of 3</div></div>
   <div class="dots" id="dots"></div>
   <div class="sp"></div>
   <button id="shuffle" aria-pressed="false">Shuffle prompts</button>
@@ -96,7 +96,7 @@ li.sel{background:rgba(255,224,138,.25)}
       <span id="scrNav" hidden style="display:flex;gap:6px;align-items:center;margin-left:12px"><button id="bPrev" aria-label="Previous screen">‹ Prev</button><select id="scrSel" aria-label="Screen"></select><button id="bNext" aria-label="Next screen">Next ›</button></span>
       <span id="coords" style="margin-left:auto"></span>
     </div>
-    <div class="scroll"><div class="shot" id="shot"><img id="img" alt="Cardiologs screenshot"><div class="ov" id="ov"></div></div></div>
+    <div class="scroll"><div class="shot" id="shot"><img id="img" alt="Drill image"><div class="ov" id="ov"></div></div></div>
   </section>
 
   <aside>
@@ -104,14 +104,16 @@ li.sel{background:rgba(255,224,138,.25)}
       <div class="now"><small id="step">Prompt 1 of 8</small><p id="prompt"></p><div class="fb" id="fb" aria-live="polite"></div></div>
       <ol id="list"></ol>
       <div class="builder" id="builder" hidden>
-        <div><b style="color:var(--ink)">This screen</b>
+        <div style="margin-bottom:12px"><b style="color:var(--ink)">Drill title</b>
+          <div class="row"><input id="titleIn" aria-label="Drill title" style="width:100%;font:inherit;font-size:15px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)"></div></div>
+        <div id="thisScr"><b style="color:var(--ink)">This screen</b>
           <div class="row"><button id="mvUp">Move earlier</button><button id="mvDn">Move later</button><button id="delS">Delete screen</button></div></div>
         <div class="bsec"><p id="bhelp"></p>
           <div class="row"><button id="addP">Add prompt</button><button id="delP">Delete selected</button><button id="undoA">Remove last area</button><button id="clrA">Clear its areas</button></div></div>
         <div class="bsec"><b>Add a screen</b><p>Put the image in your images folder, then pick the same file here.</p>
           <div class="row"><select id="newType" aria-label="Screen type"><option value="prompts">Click the prompts</option><option value="regions">Find all the areas</option></select><button id="addS">Choose image</button></div>
           <input type="file" id="file" accept="image/*" hidden></div>
-        <div class="bsec"><b>Save your changes</b><p>Download setup saves a new screens.js. Replace the one in your click-drill folder, then commit and push. If nothing downloads, use Copy setup and paste it into screens.js instead.</p>
+        <div class="bsec"><b>Save your changes</b><p>Download setup saves a new screens.js. Replace the one in this drill's folder, then commit and push. If nothing downloads, use Copy setup and paste it into screens.js instead.</p>
           <div class="row"><button id="dl" class="primary">Download setup</button><button id="copy">Copy setup</button><button id="reset">Discard changes</button></div>
           <div class="draft" id="draft"></div>
           <textarea id="json" spellcheck="false" aria-label="screens.js contents" hidden></textarea></div>
@@ -131,18 +133,23 @@ li.sel{background:rgba(255,224,138,.25)}
 <script>
 {
 const BASE=typeof SCREENS!=="undefined"&&Array.isArray(SCREENS)?SCREENS:[];
-const KEY="clickdrill.draft.v3",SIG=JSON.stringify(BASE);
-let screens=structuredClone(BASE),dirty=false;
-try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.base===SIG&&Array.isArray(d.screens)){screens=d.screens;dirty=true}else localStorage.removeItem(KEY)}catch(e){}
+const BASE_TITLE=typeof TITLE==="string"&&TITLE?TITLE:document.querySelector("h1").textContent;
+const KEY="clickdrill.draft.v4:"+location.pathname,SIG=JSON.stringify([BASE_TITLE,BASE]);
+let screens=structuredClone(BASE),title=BASE_TITLE,dirty=false;
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.base===SIG&&Array.isArray(d.screens)){screens=d.screens;if(typeof d.title==="string")title=d.title;dirty=true}else localStorage.removeItem(KEY)}catch(e){}
+const showTitle=()=>{document.querySelector("h1").textContent=title;document.title=title};showTitle();
 const blobs={};
 
 const $=id=>document.getElementById(id);
 const img=$("img"),ov=$("ov"),shot=$("shot"),list=$("list");
 let si=0,order=[],pi=0,misses=0,results=[],wrongs=[],build=false,sel=0,shuffle=false,drag=null;
 
-const save=()=>{dirty=true;try{localStorage.setItem(KEY,JSON.stringify({base:SIG,screens}))}catch(e){}};
+const save=()=>{dirty=true;try{localStorage.setItem(KEY,JSON.stringify({base:SIG,screens,title}))}catch(e){}};
+let zoom=1;
+function fit(){const s=S();if(!s)return;const W=shot.parentElement.clientWidth,H=Math.max(240,window.innerHeight*.78-4);
+  const fw=Math.min(W,H*s.w/s.h);shot.style.width=Math.round(fw*zoom)+"px"}
 const src=s=>blobs[s.img]||s.img;
-const fileText=()=>"// Click drill screens. Build mode writes this file for you:\n// use Download setup, then replace this file and push.\nconst SCREENS = "+JSON.stringify(screens,null,1)+";\n";
+const fileText=()=>"// Click drill screens. Build mode writes this file for you:\n// use Download setup, then replace this file and push.\nconst TITLE = "+JSON.stringify(title)+";\nconst SCREENS = "+JSON.stringify(screens,null,1)+";\n";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const S=()=>screens[si];
 const isReg=(s=S())=>s.type==="regions";
@@ -150,9 +157,9 @@ const pct=(r,s)=>`left:${r[0]/s.w*100}%;top:${r[1]/s.h*100}%;width:${r[2]/s.w*10
 const inside=(r,[x,y])=>x>=r[0]&&x<=r[0]+r[2]&&y>=r[1]&&y<=r[1]+r[3];
 
 function startScreen(i){
-  if(!screens.length){$("prompt").textContent="No screens yet. Add #build to the address to add one.";$("list").innerHTML="";["skip","next","hint"].forEach(x=>$(x).hidden=true);return}
+  if(!screens.length){render();return}
   si=i;const s=S();
-  img.src=src(s);wrongs[si]=0;
+  img.src=src(s);fit();wrongs[si]=0;
   if(isReg()){order=[0];results[si]={found:new Set(),shown:new Set(),missed:new Set()}}
   else{order=s.prompts.map((_,k)=>k);
     if(shuffle) for(let k=order.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]]}
@@ -164,6 +171,11 @@ function startScreen(i){
 function regDone(){const R=results[si],n=S().prompts[0].a.length;return R.found.size+R.shown.size+R.missed.size>=n}
 function screenDone(k){const r=results[k];if(!r)return false;return isReg(screens[k])?r.found.size+r.shown.size+r.missed.size>=screens[k].prompts[0].a.length:r.every(Boolean)}
 function render(){
+  if(!S()){$("dots").innerHTML="";$("sub").textContent="No screens yet";img.removeAttribute("src");img.hidden=true;ov.innerHTML="";list.innerHTML="";
+    $("step").textContent=build?"Getting started":"";$("prompt").textContent=build?"Use Add a screen below to add your first image.":"No screens yet. Add #build to the address to add one.";
+    ["hint","skip","next"].forEach(x=>$(x).hidden=true);$("builder").hidden=!build;$("scrNav").hidden=true;
+    $("thisScr").hidden=true;document.querySelectorAll("#builder .bsec").forEach((el,k)=>{if(k<1)el.hidden=true});$("titleIn").value=title;return}
+  $("thisScr").hidden=false;img.hidden=false;document.querySelectorAll("#builder .bsec").forEach(el=>el.hidden=false);$("next").hidden=false;
   const s=S(),reg=isReg();
   $("sub").textContent=`Screen ${si+1} of ${screens.length}`;
   $("dots").innerHTML=screens.map((_,k)=>`<button class="${k===si?"on":screenDone(k)?"done":""}" data-k="${k}" title="Screen ${k+1}" aria-label="Go to screen ${k+1}"${k===si?' aria-current="true"':""}><i></i></button>`).join("");
@@ -178,6 +190,7 @@ function render(){
     $("addP").hidden=$("delP").hidden=reg;
     $("scrSel").innerHTML=screens.map((x,k)=>`<option value="${k}" ${k===si?"selected":""}>${k+1} · ${esc(x.img.split("/").pop())}${isReg(x)?" (find all)":""}</option>`).join("");
     $("mvUp").disabled=si===0;$("mvDn").disabled=si===screens.length-1;
+    if(document.activeElement!==$("titleIn"))$("titleIn").value=title;
     const dr=$("draft");dr.textContent=dirty?"You have changes that aren't in screens.js yet.":"Everything matches screens.js.";dr.className="draft"+(dirty?" warn":"");
   }else if(reg){
     const R=results[si],n=s.prompts[0].a.length;done=regDone();
@@ -278,7 +291,7 @@ function showResults(){
   $("dots").innerHTML=screens.map((_,k)=>`<button class="done" data-k="${k}" title="Screen ${k+1}" aria-label="Go to screen ${k+1}"><i></i></button>`).join("");
 }
 
-document.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>{shot.style.width=b.dataset.z*100+"%";
+document.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>{zoom=+b.dataset.z;fit();
   document.querySelectorAll("[data-z]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
 $("shuffle").onclick=e=>{shuffle=!shuffle;e.currentTarget.setAttribute("aria-pressed",shuffle);if(!build)startScreen(si)};
 $("buildBtn").onclick=e=>{build=!build;e.currentTarget.setAttribute("aria-pressed",build);sel=0;$("fb").textContent="";
@@ -287,16 +300,18 @@ $("addP").onclick=()=>{S().prompts.push({t:"Click the …",a:[]});sel=S().prompt
 $("delP").onclick=()=>{if(!S().prompts.length)return;S().prompts.splice(sel,1);sel=Math.max(0,sel-1);save();render()};
 $("undoA").onclick=()=>{const p=S().prompts[sel];if(p&&p.a.length){p.a.pop();save();render()}};
 $("clrA").onclick=()=>{if(S().prompts[sel]){S().prompts[sel].a=[];save();render()}};
-function goBuild(i){si=i;sel=0;ov.innerHTML="";if(S())img.src=src(S());render()}
+function goBuild(i){si=i;sel=0;ov.innerHTML="";if(S()){img.src=src(S());fit()}render()}
 function twoStep(btn,label,fn){if(btn.dataset.armed){delete btn.dataset.armed;btn.textContent=label;fn()}else{btn.dataset.armed=1;btn.textContent="Click again to confirm";setTimeout(()=>{if(btn.dataset.armed){delete btn.dataset.armed;btn.textContent=label}},3000)}}
 $("dots").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;const k=+b.dataset.k;
   if(build)goBuild(k);else startScreen(k)});
+$("titleIn").addEventListener("input",e=>{title=e.target.value;showTitle();save();const dr=$("draft");dr.textContent="You have changes that aren't in screens.js yet.";dr.className="draft warn"});
+const fitRO=new ResizeObserver(()=>fit());fitRO.observe(shot.parentElement);
 $("scrSel").onchange=e=>goBuild(+e.target.value);
 $("bPrev").onclick=()=>goBuild((si-1+screens.length)%screens.length);
 $("bNext").onclick=()=>goBuild((si+1)%screens.length);
 $("mvUp").onclick=()=>{if(si>0){[screens[si-1],screens[si]]=[screens[si],screens[si-1]];save();goBuild(si-1)}};
 $("mvDn").onclick=()=>{if(si<screens.length-1){[screens[si+1],screens[si]]=[screens[si],screens[si+1]];save();goBuild(si+1)}};
-$("delS").onclick=e=>twoStep(e.currentTarget,"Delete screen",()=>{if(screens.length<2)return;screens.splice(si,1);save();goBuild(Math.min(si,screens.length-1))});
+$("delS").onclick=e=>twoStep(e.currentTarget,"Delete screen",()=>{screens.splice(si,1);save();goBuild(Math.max(0,Math.min(si,screens.length-1)))});
 $("addS").onclick=()=>$("file").click();
 $("file").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
   const url=URL.createObjectURL(f),im=new Image();
